@@ -1,68 +1,194 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+/* --------------------------
+   Global Resets
+-------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  color: #1f2933;
+  background: #ffffff;
+  line-height: 1.6;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  font-family: inherit;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+/* --------------------------
+   Navbar
+-------------------------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #0f3d2e; /* deep green */
+  color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.navbar .logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links li a {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links li a:hover {
+  background: #2e7d5a;
+}
+
+/* --------------------------
+   Hero Section
+-------------------------- */
+.hero {
+  background-image: url('/src/assets/hero.jpg');
+  background-size: cover;
+  background-position: center;
+  height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-overlay {
+  background: rgba(15,61,46,0.55); /* semi-transparent deep green */
+  padding: 3rem;
+  border-radius: 12px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-buttons button {
+  margin: 0 0.75rem;
+  padding: 0.75rem 2rem;
+  background: #1e5b48;
+  border: none;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.hero-buttons button:hover {
+  background: #2e7d5a;
+  transform: translateY(-2px);
+}
+
+/* --------------------------
+   Cards Grid
+-------------------------- */
+.feature-cards, .tours-grid {
+  display: flex;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.feature-cards .card,
+.tour-card {
+  width: 220px;
+  background: rgba(255, 255, 255, 0.25); /* see-through white */
+  backdrop-filter: blur(6px); /* makes background visible through card */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  transition: 0.3s;
+  border: 1px solid rgba(200, 200, 200, 0.3);
+}
+
+.feature-cards .card img,
+.tour-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px 12px 0 0;
+}
+
+.feature-cards .card:hover,
+.tour-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+}
+
+/* Card text inside */
+.card-content {
+  padding: 1rem;
+  color: #1f2933; /* dark text for contrast */
+}
+
+.card-content h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2e7d5a; /* green shade */
+  margin-bottom: 0.5rem;
+}
+
+.card-content p {
+  font-size: 0.95rem;
+  color: #4b4b4b; /* brownish text */
+}
+
+/* --------------------------
+   Footer
+-------------------------- */
+.footer {
+  background: #0f3d2e; /* deep green */
+  color: #ffffff;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* --------------------------
+   Responsive
+-------------------------- */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
   }
-  a:hover {
-    color: #747bff;
+  .nav-links {
+    flex-direction: column;
   }
-  button {
-    background-color: #f9f9f9;
+  .feature-cards, .tours-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  .feature-cards .card, .tour-card {
+    width: 90%;
   }
 }
